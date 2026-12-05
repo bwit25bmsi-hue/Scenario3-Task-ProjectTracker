@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Scenario3-Task&ProjectTracker": {
+      "commandName": "Project"
+    },
+    "Container (Dockerfile)": {
+      "commandName": "Docker"
+    }
+  }
+}
