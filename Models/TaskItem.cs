@@ -14,12 +14,31 @@ namespace Scenario3_Task_ProjectTracker.Models
         protected TaskItem(int id, string title, DateTime dueDate,
                    Priority priority, string assignee, WorkStatus status)
         {
+
+            if (id <= 0)
+                throw new ArgumentException("ID must be a positive number.");
+
+            if (string.IsNullOrWhiteSpace(title))
+                throw new ArgumentException("Title cannot be blank.");
+
+            if (string.IsNullOrWhiteSpace(assignee))
+                throw new ArgumentException("Assignee cannot be blank.");
+
+            if (!Enum.IsDefined(priority))
+                throw new ArgumentException("Invalid priority.");
+
             Id = id;
-            Title = title;
+            Title = title.Trim();
             DueDate = dueDate.Date;
             Priority = priority;
-            Assignee = assignee;
+            Assignee = assignee.Trim();
+            ChangeStatus(status);
+
+        public void ChangeStatus(WorkStatus status)
+        {
+            if (!Enum.IsDefined(status)) throw new ArgumentException("Invalid status.");
             Status = status;
         }
+    }
     }
 }
