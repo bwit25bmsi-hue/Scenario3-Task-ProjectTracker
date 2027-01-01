@@ -1,6 +1,11 @@
-﻿
+﻿using System;
+using System.Text.Json.Serialization;
+
 namespace Scenario3_Task_ProjectTracker.Models
 {
+    // Abstract base class for BugTask and FeatureTask
+    [JsonDerivedType(typeof(BugTask), "bug")]
+    [JsonDerivedType(typeof(FeatureTask), "feature")]
     public abstract class TaskItem
     {
         public int Id { get; }
@@ -8,13 +13,12 @@ namespace Scenario3_Task_ProjectTracker.Models
         public DateTime DueDate { get; }
         public Priority Priority { get; }
         public string Assignee { get; }
-        public WorkStatus Status { get; private set; } //encapsulate the setter
-                                                       //to prevent external modification
+        public WorkStatus Status { get; private set; }
 
+        // Constructor
         protected TaskItem(int id, string title, DateTime dueDate,
-                   Priority priority, string assignee, WorkStatus status)
+                           Priority priority, string assignee, WorkStatus status)
         {
-
             if (id <= 0)
                 throw new ArgumentException("ID must be a positive number.");
 
@@ -32,13 +36,24 @@ namespace Scenario3_Task_ProjectTracker.Models
             DueDate = dueDate.Date;
             Priority = priority;
             Assignee = assignee.Trim();
-            ChangeStatus(status);
 
+            ChangeStatus(status);
+        }
+
+        // Change task status
         public void ChangeStatus(WorkStatus status)
         {
-            if (!Enum.IsDefined(status)) throw new ArgumentException("Invalid status.");
+            if (!Enum.IsDefined(status))
+                throw new ArgumentException("Invalid status.");
+
             Status = status;
         }
-    }
+
+        // Polymorphism
+        public virtual string GetSummary()
+        {
+            return $"#{Id} {Title} | due {DueDate:yyyy-MM-dd} | {Priority} | {Status} | {Assignee}";
+        }
     }
 }
+
