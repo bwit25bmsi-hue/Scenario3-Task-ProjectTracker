@@ -11,5 +11,11 @@ namespace Scenario3_Task_ProjectTracker.Services
     {
         private readonly ITaskRepository repository;
         private readonly List<TaskItem> tasks;
+
+        public TaskManager(ITaskRepository repository)
+        {
+            this.repository = repository;
+            tasks = repository.Load();
+        }
     }
 }
