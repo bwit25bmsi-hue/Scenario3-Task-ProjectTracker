@@ -19,7 +19,7 @@ namespace Scenario3_Task_ProjectTracker.Services
         }
 
         public IReadOnlyList<TaskItem> Tasks => tasks.AsReadOnly();
-
+        // Add a new task to the list
         public void AddTask(TaskItem task)
         {
             if (task == null)
@@ -58,13 +58,14 @@ namespace Scenario3_Task_ProjectTracker.Services
 
         public TaskItem? FindById(int id)
         {
+            // Create a sorted copy of the tasks list for binary search
             var sorted = new List<TaskItem>(tasks);
 
             InsertionSort.Sort(sorted, (a, b) => a.Id.CompareTo(b.Id));
 
             return BinarySearch.FindById(sorted, id);
         }
-
+        // Sort tasks using a specified  (Strategy pattern)
         public List<TaskItem> SortTasks(ISortStrategy strategy)
         {
             if (strategy == null)
