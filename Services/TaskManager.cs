@@ -9,6 +9,7 @@ namespace Scenario3_Task_ProjectTracker.Services
 {
     public class TaskManager
     {
-        
+        private readonly ITaskRepository repository;
+        private readonly List<TaskItem> tasks;
     }
 }
