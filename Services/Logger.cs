@@ -6,5 +6,8 @@ namespace Scenario3_Task_ProjectTracker.Services
 {
     public class Logger
     {
+        public static Logger Instance { get; } = new Logger();
+
+        private Logger() { }
     }
 }
