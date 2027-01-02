@@ -17,5 +17,7 @@ namespace Scenario3_Task_ProjectTracker.Services
             this.repository = repository;
             tasks = repository.Load();
         }
+
+        public IReadOnlyList<TaskItem> Tasks => tasks.AsReadOnly();
     }
 }
